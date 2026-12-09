@@ -33,8 +33,6 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#shipped-games">Shipped Games</a>
-        <a href="#systems">Systems</a>
-        <a href="#tools">Tools</a>
         <a href="#experience">Resume</a>
         <a href="#about">About</a>
       </nav>
@@ -66,8 +64,6 @@
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
       <a href="#shipped-games">Shipped Games</a>
-      <a href="#systems">Systems</a>
-      <a href="#tools">Tools</a>
       <a href="#experience">Resume</a>
       <a href="#about">About</a>
     </nav>
@@ -83,62 +79,28 @@
   <main class="container page-shell">
     <!-- Section 2: Hero Section -->
     <section class="section-block" id="about" aria-labelledby="hero-heading">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <div class="hero-eyebrow">RAJ SONI — SENIOR GAME PROGRAMMER</div>
-          <h1 class="hero-title" id="hero-heading">
-            Building robust gameplay systems and core architecture for AAA &amp; AA games.
-          </h1>
-          <p class="hero-bio">
-            Senior Game Programmer with over 6 years of experience across Unity, Unreal Engine, C#, and C++.
-            Specializing in system architecture, custom editor tools, performance optimization, and multiplayer gameplay pipelines.
-          </p>
+      <div class="hero-content">
+        <div class="hero-eyebrow">RAJ SONI — SENIOR GAME PROGRAMMER</div>
+        <h1 class="hero-title" id="hero-heading">
+          Building robust gameplay systems and core architecture for AAA &amp; AA games.
+        </h1>
+        <p class="hero-bio">
+          Senior Game Programmer with over 6 years of experience across Unity, Unreal Engine, C#, and C++.
+          Specializing in system architecture, custom editor tools, performance optimization, and multiplayer gameplay pipelines.
+        </p>
 
-          <div class="hero-ctas">
-            <a href="#shipped-games" class="btn btn-primary">Explore Shipped Work &darr;</a>
-            <a href="#experience" class="btn btn-secondary" id="resume-cta">View Resume (PDF)</a>
-          </div>
-
-          <div class="tech-pills" aria-label="Core Technologies">
-            <span class="tech-pill">C#</span>
-            <span class="tech-pill">C++</span>
-            <span class="tech-pill">Unity</span>
-            <span class="tech-pill">Unreal Engine</span>
-            <span class="tech-pill">Git</span>
-            <span class="tech-pill">Steamworks</span>
-          </div>
+        <div class="hero-ctas">
+          <a href="#shipped-games" class="btn btn-primary">Explore Shipped Work &darr;</a>
+          <a href="#experience" class="btn btn-secondary" id="resume-cta">View Resume (PDF)</a>
         </div>
 
-        <div class="editor-window" aria-label="Interactive 3D Editor Preview and C# State Machine">
-          <div class="window-chrome">
-            <div class="window-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="window-label">UnityEditor // SceneViewport + MenuManager.cs</div>
-          </div>
-          <div class="hero-split-body">
-            <div class="viewport-pane" title="Drag to orbit 3D wireframe preview">
-              <canvas id="hero-viewport" width="320" height="310" aria-label="Interactive 3D tactical grid preview"></canvas>
-              <div class="viewport-hud">
-                <div class="viewport-hud-top">
-                  <span class="hud-badge live">PLAYING // 60 FPS</span>
-                  <span class="hud-badge" id="viewport-angle">YAW 34°</span>
-                </div>
-                <div class="viewport-hud-bottom">
-                  <span class="hud-badge">DRAG TO ORBIT</span>
-                  <span class="hud-badge">STATE: IN_LOBBY</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="code-pane">
-              <div class="code-pane-bar">
-                <span>MenuManager.cs</span>
-                <span>C# / Runtime</span>
-              </div>
-              <pre class="code-scroll"><code id="hero-code-block"></code></pre>
-            </div>
-          </div>
+        <div class="tech-pills" aria-label="Core Technologies">
+          <span class="tech-pill">C#</span>
+          <span class="tech-pill">C++</span>
+          <span class="tech-pill">Unity</span>
+          <span class="tech-pill">Unreal Engine</span>
+          <span class="tech-pill">Git</span>
+          <span class="tech-pill">Steamworks</span>
         </div>
       </div>
     </section>
@@ -265,174 +227,7 @@
       </div>
     </section>
 
-    <!-- Section 4: Core Systems & Architecture Deep-Dive -->
-    <section class="section-block" id="systems" aria-labelledby="systems-heading">
-      <div class="section-header">
-        <h2 class="section-title" id="systems-heading">Core Systems &amp; Architecture Deep-Dive</h2>
-        <span class="section-index">INTERACTIVE</span>
-      </div>
-
-      <div class="systems-grid">
-        <div class="flowchart-panel">
-          <div class="flowchart-instruction">
-            <span>SYSTEM TOPOLOGY FLOWCHART</span>
-            <span>Click any node to inspect flow &amp; code</span>
-          </div>
-
-          <div class="flowchart-stage" id="flowchart-stage">
-            <svg class="flow-wires" id="flow-wires" aria-hidden="true"></svg>
-
-            <button type="button" class="flow-node" data-node="core-state" data-tab="MenuManager.cs">
-              Core Game State
-              <span class="flow-node-sub">Bootstrap / FSM</span>
-            </button>
-            <button type="button" class="flow-node is-active" data-node="menu-fsm" data-tab="MenuManager.cs">
-              Menu Manager State Machine
-              <span class="flow-node-sub">History Stack</span>
-            </button>
-            <button type="button" class="flow-node" data-node="ui-router" data-tab="MenuManager.cs">
-              UI View Router
-              <span class="flow-node-sub">Async Addressables</span>
-            </button>
-
-            <button type="button" class="flow-node" data-node="user-session" data-tab="FTUEPipeline.cs">
-              User Session
-              <span class="flow-node-sub">Profile &amp; Flags</span>
-            </button>
-            <button type="button" class="flow-node" data-node="ftue-pipeline" data-tab="FTUEPipeline.cs">
-              FTUE Onboarding Pipeline
-              <span class="flow-node-sub">Step Graph</span>
-            </button>
-            <button type="button" class="flow-node" data-node="level-loader" data-tab="AIBehavior.cs">
-              Level Loader
-              <span class="flow-node-sub">Additive Scenes</span>
-            </button>
-
-            <button type="button" class="flow-node span-bottom-left" data-node="expression-sys" data-tab="AIBehavior.cs">
-              Expression / Social System
-              <span class="flow-node-sub">Emotes &amp; Loadout</span>
-            </button>
-            <button type="button" class="flow-node span-bottom-mid" data-node="net-sync" data-tab="AIBehavior.cs">
-              Network Synced Actions
-              <span class="flow-node-sub">Deterministic RPC</span>
-            </button>
-          </div>
-
-          <div class="flow-detail-bar" id="flow-detail-bar">
-            <strong>Menu Manager State Machine:</strong> Deterministic push/pop screen stack with transition locking and back-navigation recovery.
-          </div>
-        </div>
-
-        <div class="code-viewer" aria-label="Architecture Code Viewer">
-          <div class="code-tabs">
-            <div class="code-tab-list" role="tablist">
-              <button type="button" class="code-tab is-active" role="tab" aria-selected="true" data-code-tab="MenuManager.cs">
-                MenuManager.cs
-              </button>
-              <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="FTUEPipeline.cs">
-                FTUEPipeline.cs
-              </button>
-              <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="AIBehavior.cs">
-                AIBehavior.cs
-              </button>
-            </div>
-            <button type="button" class="copy-code-btn" id="copy-code-btn">Copy</button>
-          </div>
-          <div class="code-viewer-body">
-            <pre><code id="architecture-code-block"></code></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5: Custom Editor Tools & Workflow -->
-    <section class="section-block" id="tools" aria-labelledby="tools-heading">
-      <div class="section-header">
-        <h2 class="section-title" id="tools-heading">Custom Editor Tools &amp; Utilities</h2>
-        <span class="section-index">WORKFLOW</span>
-      </div>
-
-      <div class="tools-grid">
-        <div class="unity-mock" aria-label="Interactive Unity Custom Editor Tool Preview">
-          <div class="unity-mock-bar">
-            <div class="window-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <span class="unity-mock-title" id="unity-tool-title">EditorWindow // NodeGraphPipeline.cs</span>
-          </div>
-
-          <div class="unity-mock-body">
-            <div class="unity-sidebar" role="tablist" aria-label="Editor Tool Modules">
-              <button type="button" class="tool-tab-btn is-active" data-tool="gui">Custom Unity GUI</button>
-              <button type="button" class="tool-tab-btn" data-tool="node-editor">Node Editor</button>
-              <button type="button" class="tool-tab-btn" data-tool="node-graph">Node Editor Graph</button>
-              <button type="button" class="tool-tab-btn" data-tool="packaging">Asset Packaging</button>
-            </div>
-
-            <div class="unity-canvas">
-              <svg class="tool-graph-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" id="tool-graph-svg">
-                <path d="M98 48 C132 48, 132 95, 166 95" fill="none" stroke="#64748b" stroke-width="2" />
-                <path d="M98 142 C132 142, 132 95, 166 95" fill="none" stroke="#64748b" stroke-width="2" />
-                <path d="M236 95 L268 95" fill="none" stroke="#2563eb" stroke-width="2" />
-
-                <g class="tool-graph-node is-selected" data-graph-node="source">
-                  <rect x="14" y="26" width="84" height="44" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-                  <text x="56" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0f172a">SO_Config</text>
-                  <text x="56" y="59" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#64748b">Serialized</text>
-                </g>
-
-                <g class="tool-graph-node" data-graph-node="validator">
-                  <rect x="14" y="120" width="84" height="44" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-                  <text x="56" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0f172a">SchemaCheck</text>
-                  <text x="56" y="153" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#64748b">Auto-Lint</text>
-                </g>
-
-                <g class="tool-graph-node" data-graph-node="compiler">
-                  <rect x="166" y="73" width="70" height="44" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-                  <text x="201" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0f172a">BakeGraph</text>
-                  <text x="201" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#64748b">Runtime Blob</text>
-                </g>
-
-                <g class="tool-graph-node" data-graph-node="output">
-                  <rect x="268" y="73" width="42" height="44" rx="6" fill="#0f172a" stroke="#2563eb" stroke-width="1.5" />
-                  <text x="289" y="99" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#ffffff">OUT</text>
-                </g>
-              </svg>
-            </div>
-
-            <div class="unity-inspector" id="unity-inspector">
-              <h4 class="inspector-heading">Inspector</h4>
-              <div class="inspector-prop">
-                <span class="inspector-prop-label">Target Module</span>
-                <span class="inspector-prop-val" id="insp-module">Custom Unity GUI</span>
-              </div>
-              <div class="inspector-prop">
-                <span class="inspector-prop-label">Selected Node</span>
-                <span class="inspector-prop-val" id="insp-node">SO_Config</span>
-              </div>
-              <div class="inspector-prop">
-                <span class="inspector-prop-label">Pipeline Action</span>
-                <span class="inspector-prop-val" id="insp-action">PropertyDrawer</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tools-copy">
-          <h3>Custom Editor Tools &amp; Utilities</h3>
-          <p>
-            Developed custom Unity editor tooling, serialization pipelines, and workflow automation for technical artists and game designers.
-          </p>
-          <ul class="tools-bullets">
-            <li>Serialization utilities, custom PropertyDrawers, and visual node-graph editors</li>
-            <li>Designer-friendly workflow nodes for FTUE steps, quest triggers, and AI tuning</li>
-            <li>Automated build &amp; asset packaging pipelines for SCORM, Steam, and WebGL distribution</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 6: Professional Experience & History -->
+    <!-- Section 4: Professional Experience & History -->
     <section class="section-block" id="experience" aria-labelledby="experience-heading">
       <div class="section-header">
         <h2 class="section-title" id="experience-heading">Professional Experience &amp; History</h2>
@@ -473,18 +268,6 @@
           <p class="timeline-role">Game Programmer</p>
           <p class="timeline-summary">
             Built interactive 3D simulations, gameplay modules, custom serialization utilities, and browser/SCORM WebGL deployment workflows.
-          </p>
-        </article>
-
-        <article class="timeline-item">
-          <span class="timeline-dot" aria-hidden="true"></span>
-          <div class="timeline-head">
-            <h3 class="timeline-company">Personal &amp; Jam Projects</h3>
-            <span class="timeline-period">Ongoing</span>
-          </div>
-          <p class="timeline-role">Shuttle Up! &amp; Open-Source Utilities</p>
-          <p class="timeline-summary">
-            Rapid prototyping of local co-op physics games, deterministic state machine packages, and Unity Editor productivity scripts.
           </p>
         </article>
       </div>
