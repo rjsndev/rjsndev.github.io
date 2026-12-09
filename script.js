@@ -143,6 +143,7 @@
     crimson: {
       eyebrow: '02 / CRIMSON TACTICS — AA TACTICAL RPG',
       title: 'Crimson Tactics — Tactical AI, Turn Loops & Steam Pipeline',
+      modalBg: 'assets/images/crimson-tactics-deepdive-bg.jpg',
       metrics: [
         { val: 'Unity / C#', lbl: 'Engine & Language' },
         { val: 'PC / Steam', lbl: 'Shipped Platform' },
@@ -154,8 +155,7 @@
         'Implemented grid-based gameplay mechanics, utility-scoring tactical AI, and turn queue state synchronization.',
         'Built custom Unity Inspector drawers and validation windows so designers and technical artists could author abilities safely.',
         'Managed Steamworks SDK integration, depot builds, and Git branching/release hygiene across milestones.'
-      ],
-      snippet: `// Utility-weighted tile evaluation\nfloat score = grid.GetCoverBonus(tile) * 1.4f\n            + grid.ComputeFlankValue(unit, tile)\n            - tile.HazardPenalty;`
+      ]
     },
     shuttle: {
       eyebrow: '03 / SHUTTLE UP! & CUSTOM TOOLS',
@@ -177,6 +177,7 @@
   };
 
   const modal = document.getElementById('project-modal');
+  const modalDialog = modal ? modal.querySelector('.modal-dialog') : null;
   const modalEyebrow = document.getElementById('modal-eyebrow');
   const modalTitle = document.getElementById('modal-title');
   const modalBody = document.getElementById('modal-body');
@@ -186,6 +187,16 @@
   function openProjectModal(key, triggerEl) {
     const data = PROJECT_DETAILS[key];
     if (!data || !modal) return;
+
+    if (modalDialog) {
+      if (data.modalBg) {
+        modalDialog.classList.add('has-bg-image');
+        modalDialog.style.setProperty('--modal-bg-image', `url("${data.modalBg}")`);
+      } else {
+        modalDialog.classList.remove('has-bg-image');
+        modalDialog.style.removeProperty('--modal-bg-image');
+      }
+    }
 
     lastFocusedCard = triggerEl || null;
     modalEyebrow.textContent = data.eyebrow;
@@ -202,6 +213,13 @@
       .join('');
 
     const bulletsHtml = data.contributions.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+    const snippetHtml = data.snippet
+      ? `
+      <div class="modal-section">
+        <h4>Architecture Excerpt</h4>
+        <pre class="modal-code"><code>${highlightCSharp(data.snippet)}</code></pre>
+      </div>`
+      : '';
 
     modalBody.innerHTML = `
       <div class="modal-metrics">${metricsHtml}</div>
@@ -213,10 +231,7 @@
         <h4>Key Engineering Contributions</h4>
         <ul>${bulletsHtml}</ul>
       </div>
-      <div class="modal-section">
-        <h4>Architecture Excerpt</h4>
-        <pre class="modal-code"><code>${highlightCSharp(data.snippet)}</code></pre>
-      </div>
+      ${snippetHtml}
     `;
 
     modal.classList.add('is-open');
