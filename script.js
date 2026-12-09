@@ -197,8 +197,9 @@
   const modalBody = document.getElementById('modal-body');
   const modalCloseBtn = document.getElementById('modal-close');
   let lastFocusedCard = null;
+  let restoreFocusOnClose = false;
 
-  function openProjectModal(key, triggerEl) {
+  function openProjectModal(key, triggerEl, openedViaKeyboard) {
     const data = PROJECT_DETAILS[key];
     if (!data || !modal) return;
 
@@ -213,6 +214,7 @@
     }
 
     lastFocusedCard = triggerEl || null;
+    restoreFocusOnClose = Boolean(openedViaKeyboard);
     if (modalEyebrow) {
       modalEyebrow.textContent = data.eyebrow || '';
       modalEyebrow.hidden = !data.eyebrow;
@@ -265,28 +267,35 @@
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    modalCloseBtn.focus();
+    if (restoreFocusOnClose) {
+      modalCloseBtn.focus();
+    }
   }
 
-  function closeProjectModal() {
+  function closeProjectModal(fromKeyboard) {
     if (!modal || !modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    if (lastFocusedCard) lastFocusedCard.focus();
+    if (lastFocusedCard && (restoreFocusOnClose || fromKeyboard)) {
+      lastFocusedCard.focus();
+    }
+    restoreFocusOnClose = false;
   }
 
   document.querySelectorAll('.project-card').forEach((card) => {
-    card.addEventListener('click', () => openProjectModal(card.dataset.project, card));
+    card.addEventListener('click', (e) => {
+      openProjectModal(card.dataset.project, card, e.detail === 0);
+    });
   });
 
   if (modalCloseBtn && modal) {
-    modalCloseBtn.addEventListener('click', closeProjectModal);
+    modalCloseBtn.addEventListener('click', (e) => closeProjectModal(e.detail === 0));
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeProjectModal();
+      if (e.target === modal) closeProjectModal(false);
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeProjectModal();
+      if (e.key === 'Escape') closeProjectModal(true);
     });
   }
 })();
