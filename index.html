@@ -1,9 +1,569 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>My GitHub Page</title>
-  </head>
-  <body>
-    <h1>Hello, world!</h1>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raj Soni — Senior Game Programmer</title>
+  <meta
+    name="description"
+    content="Portfolio of Raj Soni, Senior Game Programmer with 6+ years of experience across Unity, Unreal Engine, C#, and C++, specializing in gameplay architecture, custom editor tools, and multiplayer pipelines."
+  />
+  <meta property="og:title" content="Raj Soni — Senior Game Programmer" />
+  <meta
+    property="og:description"
+    content="Building robust gameplay systems and core architecture for AAA & AA games."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Section 1: Global Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Raj Soni Home">
+        <span class="brand-name">RAJ SONI</span>
+        <span class="brand-role">— Senior Game Programmer</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#shipped-games">Shipped Games</a>
+        <a href="#systems">Systems</a>
+        <a href="#tools">Tools</a>
+        <a href="#experience">Resume</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="status-pill" title="Location & Availability">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Based in Pune, India • Open for Roles</span>
+        </div>
+        <a href="#contact" class="btn btn-primary btn-sm">Get in Touch &rarr;</a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
+      <a href="#shipped-games">Shipped Games</a>
+      <a href="#systems">Systems</a>
+      <a href="#tools">Tools</a>
+      <a href="#experience">Resume</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="mobile-drawer-meta">
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Based in Pune, India • Open for Roles</span>
+      </div>
+      <a href="#contact" class="btn btn-primary">Get in Touch &rarr;</a>
+    </div>
+  </div>
+
+  <main class="container page-shell">
+    <!-- Section 2: Hero Section -->
+    <section class="section-block" id="about" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">RAJ SONI — SENIOR GAME PROGRAMMER</div>
+          <h1 class="hero-title" id="hero-heading">
+            Building robust gameplay systems and core architecture for AAA &amp; AA games.
+          </h1>
+          <p class="hero-bio">
+            Senior Game Programmer with over 6 years of experience across Unity, Unreal Engine, C#, and C++.
+            Specializing in system architecture, custom editor tools, performance optimization, and multiplayer gameplay pipelines.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#shipped-games" class="btn btn-primary">Explore Shipped Work &darr;</a>
+            <a href="#experience" class="btn btn-secondary" id="resume-cta">View Resume (PDF)</a>
+          </div>
+
+          <div class="tech-pills" aria-label="Core Technologies">
+            <span class="tech-pill">C#</span>
+            <span class="tech-pill">C++</span>
+            <span class="tech-pill">Unity</span>
+            <span class="tech-pill">Unreal Engine</span>
+            <span class="tech-pill">Git</span>
+            <span class="tech-pill">Steamworks</span>
+          </div>
+        </div>
+
+        <div class="editor-window" aria-label="Interactive 3D Editor Preview and C# State Machine">
+          <div class="window-chrome">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="window-label">UnityEditor // SceneViewport + MenuManager.cs</div>
+          </div>
+          <div class="hero-split-body">
+            <div class="viewport-pane" title="Drag to orbit 3D wireframe preview">
+              <canvas id="hero-viewport" width="320" height="310" aria-label="Interactive 3D tactical grid preview"></canvas>
+              <div class="viewport-hud">
+                <div class="viewport-hud-top">
+                  <span class="hud-badge live">PLAYING // 60 FPS</span>
+                  <span class="hud-badge" id="viewport-angle">YAW 34°</span>
+                </div>
+                <div class="viewport-hud-bottom">
+                  <span class="hud-badge">DRAG TO ORBIT</span>
+                  <span class="hud-badge">STATE: IN_LOBBY</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="code-pane">
+              <div class="code-pane-bar">
+                <span>MenuManager.cs</span>
+                <span>C# / Runtime</span>
+              </div>
+              <pre class="code-scroll"><code id="hero-code-block"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Shipped Titles & Architecture -->
+    <section class="section-block" id="shipped-games" aria-labelledby="shipped-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="shipped-heading">Shipped Titles &amp; Architecture</h2>
+        <span class="section-index">[03]</span>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Card 01: Indus -->
+        <button type="button" class="project-card" data-project="indus" aria-label="Inspect technical deep-dive for Indus AAA Battle Royale">
+          <div class="project-thumb">
+            <svg viewBox="0 0 360 164" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="360" height="164" fill="#0F172A" />
+              <g stroke="#1E293B" stroke-width="1">
+                <path d="M0 32H360M0 64H360M0 96H360M0 128H360" />
+                <path d="M45 0V164M90 0V164M135 0V164M180 0V164M225 0V164M270 0V164M315 0V164" />
+              </g>
+              <circle cx="180" cy="82" r="56" stroke="#38BDF8" stroke-opacity="0.35" stroke-dasharray="4 4" />
+              <circle cx="180" cy="82" r="32" stroke="#38BDF8" stroke-opacity="0.65" />
+              <path d="M90 122L145 78L180 94L235 46L288 86" stroke="#60A5FA" stroke-width="2" />
+              <rect x="28" y="24" width="92" height="28" rx="4" fill="#1E293B" stroke="#38BDF8" />
+              <rect x="240" y="112" width="92" height="28" rx="4" fill="#1E293B" stroke="#34D399" />
+              <text x="38" y="42" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="10">FTUE_STAGE_03</text>
+              <text x="250" y="130" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="10">EMOTE_SYNC</text>
+            </svg>
+            <span class="project-thumb-tag">MOBILE // AAA BR</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">01 / Indus — AAA Battle Royale</h3>
+            <p class="project-meta">SuperGaming • Unity / C# • Mobile</p>
+            <ul class="project-bullets">
+              <li>Architected First-Time User Experience (FTUE) pipeline</li>
+              <li>Engineered robust Menu Manager &amp; state navigation</li>
+              <li>Full ownership of in-game Expression &amp; social systems</li>
+            </ul>
+            <div class="project-footer">
+              <div class="tag-row">
+                <span class="mini-tag">Unity</span>
+                <span class="mini-tag">C#</span>
+                <span class="mini-tag">Core Systems</span>
+                <span class="mini-tag">Mobile</span>
+              </div>
+              <span class="deep-dive-hint">Deep-Dive &rarr;</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Card 02: Crimson Tactics -->
+        <button type="button" class="project-card" data-project="crimson" aria-label="Inspect technical deep-dive for Crimson Tactics AA Tactical RPG">
+          <div class="project-thumb">
+            <svg viewBox="0 0 360 164" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="360" height="164" fill="#18181B" />
+              <g stroke="#3F3F46" stroke-width="1">
+                <polygon points="180,22 250,58 180,94 110,58" fill="#27272A" />
+                <polygon points="110,58 180,94 110,130 40,94" fill="#202024" />
+                <polygon points="250,58 320,94 250,130 180,94" fill="#202024" />
+                <polygon points="180,94 250,130 180,156 110,130" fill="#27272A" />
+              </g>
+              <polygon points="180,34 228,58 180,82 132,58" fill="#EF4444" fill-opacity="0.22" stroke="#F87171" stroke-width="1.5" />
+              <circle cx="180" cy="58" r="6" fill="#F87171" />
+              <circle cx="250" cy="94" r="6" fill="#60A5FA" />
+              <path d="M180 58L216 76L250 94" stroke="#FBBF24" stroke-width="2" stroke-dasharray="4 3" />
+              <text x="20" y="28" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="10">TURN_QUEUE // TACTICAL_AI</text>
+            </svg>
+            <span class="project-thumb-tag">PC / STEAM // AA</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">02 / Crimson Tactics — AA Tactical RPG</h3>
+            <p class="project-meta">Aternis Interactive • Unity / C# • PC / Steam</p>
+            <ul class="project-bullets">
+              <li>Built gameplay mechanics, tactical AI, and turn loop systems</li>
+              <li>Created custom editor inspector tools for technical artists</li>
+              <li>Managed Steamworks publishing and Git repository</li>
+            </ul>
+            <div class="project-footer">
+              <div class="tag-row">
+                <span class="mini-tag">Steam</span>
+                <span class="mini-tag">Gameplay</span>
+                <span class="mini-tag">Editor Tools</span>
+                <span class="mini-tag">PC</span>
+              </div>
+              <span class="deep-dive-hint">Deep-Dive &rarr;</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Card 03: Shuttle Up! & Custom Tools -->
+        <button type="button" class="project-card" data-project="shuttle" aria-label="Inspect technical deep-dive for Shuttle Up and Custom Tools">
+          <div class="project-thumb">
+            <svg viewBox="0 0 360 164" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="360" height="164" fill="#0F172A" />
+              <path d="M30 128H330" stroke="#334155" stroke-width="2" />
+              <rect x="177" y="74" width="6" height="54" fill="#94A3B8" />
+              <path d="M74 106C125 32 230 32 284 96" stroke="#34D399" stroke-width="2" stroke-dasharray="5 4" />
+              <circle cx="88" cy="108" r="11" fill="#1E293B" stroke="#38BDF8" stroke-width="2" />
+              <circle cx="272" cy="108" r="11" fill="#1E293B" stroke="#F59E0B" stroke-width="2" />
+              <circle cx="204" cy="48" r="6" fill="#34D399" />
+              <text x="20" y="28" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">PHYSICS_ARC // WEBGL + SCORM</text>
+            </svg>
+            <span class="project-thumb-tag">PC &amp; WEBGL // TOOLS</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">03 / Shuttle Up! &amp; Custom Tools</h3>
+            <p class="project-meta">Game Jams &amp; Utilities • Unity / C# • PC &amp; WebGL</p>
+            <ul class="project-bullets">
+              <li>Developed local co-op mechanics and physics systems</li>
+              <li>Created custom editor tools and serialization scripts</li>
+              <li>Optimized WebGL builds for SCORM &amp; browser distribution</li>
+            </ul>
+            <div class="project-footer">
+              <div class="tag-row">
+                <span class="mini-tag">Multiplayer</span>
+                <span class="mini-tag">Tools</span>
+                <span class="mini-tag">WebGL</span>
+              </div>
+              <span class="deep-dive-hint">Deep-Dive &rarr;</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 4: Core Systems & Architecture Deep-Dive -->
+    <section class="section-block" id="systems" aria-labelledby="systems-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="systems-heading">Core Systems &amp; Architecture Deep-Dive</h2>
+        <span class="section-index">INTERACTIVE</span>
+      </div>
+
+      <div class="systems-grid">
+        <div class="flowchart-panel">
+          <div class="flowchart-instruction">
+            <span>SYSTEM TOPOLOGY FLOWCHART</span>
+            <span>Click any node to inspect flow &amp; code</span>
+          </div>
+
+          <div class="flowchart-stage" id="flowchart-stage">
+            <svg class="flow-wires" id="flow-wires" aria-hidden="true"></svg>
+
+            <button type="button" class="flow-node" data-node="core-state" data-tab="MenuManager.cs">
+              Core Game State
+              <span class="flow-node-sub">Bootstrap / FSM</span>
+            </button>
+            <button type="button" class="flow-node is-active" data-node="menu-fsm" data-tab="MenuManager.cs">
+              Menu Manager State Machine
+              <span class="flow-node-sub">History Stack</span>
+            </button>
+            <button type="button" class="flow-node" data-node="ui-router" data-tab="MenuManager.cs">
+              UI View Router
+              <span class="flow-node-sub">Async Addressables</span>
+            </button>
+
+            <button type="button" class="flow-node" data-node="user-session" data-tab="FTUEPipeline.cs">
+              User Session
+              <span class="flow-node-sub">Profile &amp; Flags</span>
+            </button>
+            <button type="button" class="flow-node" data-node="ftue-pipeline" data-tab="FTUEPipeline.cs">
+              FTUE Onboarding Pipeline
+              <span class="flow-node-sub">Step Graph</span>
+            </button>
+            <button type="button" class="flow-node" data-node="level-loader" data-tab="AIBehavior.cs">
+              Level Loader
+              <span class="flow-node-sub">Additive Scenes</span>
+            </button>
+
+            <button type="button" class="flow-node span-bottom-left" data-node="expression-sys" data-tab="AIBehavior.cs">
+              Expression / Social System
+              <span class="flow-node-sub">Emotes &amp; Loadout</span>
+            </button>
+            <button type="button" class="flow-node span-bottom-mid" data-node="net-sync" data-tab="AIBehavior.cs">
+              Network Synced Actions
+              <span class="flow-node-sub">Deterministic RPC</span>
+            </button>
+          </div>
+
+          <div class="flow-detail-bar" id="flow-detail-bar">
+            <strong>Menu Manager State Machine:</strong> Deterministic push/pop screen stack with transition locking and back-navigation recovery.
+          </div>
+        </div>
+
+        <div class="code-viewer" aria-label="Architecture Code Viewer">
+          <div class="code-tabs">
+            <div class="code-tab-list" role="tablist">
+              <button type="button" class="code-tab is-active" role="tab" aria-selected="true" data-code-tab="MenuManager.cs">
+                MenuManager.cs
+              </button>
+              <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="FTUEPipeline.cs">
+                FTUEPipeline.cs
+              </button>
+              <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="AIBehavior.cs">
+                AIBehavior.cs
+              </button>
+            </div>
+            <button type="button" class="copy-code-btn" id="copy-code-btn">Copy</button>
+          </div>
+          <div class="code-viewer-body">
+            <pre><code id="architecture-code-block"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Custom Editor Tools & Workflow -->
+    <section class="section-block" id="tools" aria-labelledby="tools-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="tools-heading">Custom Editor Tools &amp; Utilities</h2>
+        <span class="section-index">WORKFLOW</span>
+      </div>
+
+      <div class="tools-grid">
+        <div class="unity-mock" aria-label="Interactive Unity Custom Editor Tool Preview">
+          <div class="unity-mock-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="unity-mock-title" id="unity-tool-title">EditorWindow // NodeGraphPipeline.cs</span>
+          </div>
+
+          <div class="unity-mock-body">
+            <div class="unity-sidebar" role="tablist" aria-label="Editor Tool Modules">
+              <button type="button" class="tool-tab-btn is-active" data-tool="gui">Custom Unity GUI</button>
+              <button type="button" class="tool-tab-btn" data-tool="node-editor">Node Editor</button>
+              <button type="button" class="tool-tab-btn" data-tool="node-graph">Node Editor Graph</button>
+              <button type="button" class="tool-tab-btn" data-tool="packaging">Asset Packaging</button>
+            </div>
+
+            <div class="unity-canvas">
+              <svg class="tool-graph-svg" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" id="tool-graph-svg">
+                <path d="M98 48 C132 48, 132 95, 166 95" fill="none" stroke="#64748b" stroke-width="2" />
+                <path d="M98 142 C132 142, 132 95, 166 95" fill="none" stroke="#64748b" stroke-width="2" />
+                <path d="M236 95 L268 95" fill="none" stroke="#2563eb" stroke-width="2" />
+
+                <g class="tool-graph-node is-selected" data-graph-node="source">
+                  <rect x="14" y="26" width="84" height="44" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+                  <text x="56" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0f172a">SO_Config</text>
+                  <text x="56" y="59" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#64748b">Serialized</text>
+                </g>
+
+                <g class="tool-graph-node" data-graph-node="validator">
+                  <rect x="14" y="120" width="84" height="44" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+                  <text x="56" y="139" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0f172a">SchemaCheck</text>
+                  <text x="56" y="153" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#64748b">Auto-Lint</text>
+                </g>
+
+                <g class="tool-graph-node" data-graph-node="compiler">
+                  <rect x="166" y="73" width="70" height="44" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+                  <text x="201" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0f172a">BakeGraph</text>
+                  <text x="201" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#64748b">Runtime Blob</text>
+                </g>
+
+                <g class="tool-graph-node" data-graph-node="output">
+                  <rect x="268" y="73" width="42" height="44" rx="6" fill="#0f172a" stroke="#2563eb" stroke-width="1.5" />
+                  <text x="289" y="99" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600" fill="#ffffff">OUT</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="unity-inspector" id="unity-inspector">
+              <h4 class="inspector-heading">Inspector</h4>
+              <div class="inspector-prop">
+                <span class="inspector-prop-label">Target Module</span>
+                <span class="inspector-prop-val" id="insp-module">Custom Unity GUI</span>
+              </div>
+              <div class="inspector-prop">
+                <span class="inspector-prop-label">Selected Node</span>
+                <span class="inspector-prop-val" id="insp-node">SO_Config</span>
+              </div>
+              <div class="inspector-prop">
+                <span class="inspector-prop-label">Pipeline Action</span>
+                <span class="inspector-prop-val" id="insp-action">PropertyDrawer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tools-copy">
+          <h3>Custom Editor Tools &amp; Utilities</h3>
+          <p>
+            Developed custom Unity editor tooling, serialization pipelines, and workflow automation for technical artists and game designers.
+          </p>
+          <ul class="tools-bullets">
+            <li>Serialization utilities, custom PropertyDrawers, and visual node-graph editors</li>
+            <li>Designer-friendly workflow nodes for FTUE steps, quest triggers, and AI tuning</li>
+            <li>Automated build &amp; asset packaging pipelines for SCORM, Steam, and WebGL distribution</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Professional Experience & History -->
+    <section class="section-block" id="experience" aria-labelledby="experience-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="experience-heading">Professional Experience &amp; History</h2>
+        <span class="section-index">6+ YEARS</span>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item is-current">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-head">
+            <h3 class="timeline-company">SuperGaming</h3>
+            <span class="timeline-period">2023 — Present</span>
+          </div>
+          <p class="timeline-role">Senior Game Programmer</p>
+          <p class="timeline-summary">
+            Core gameplay &amp; meta-systems engineering on <em>Indus Battle Royale</em>: architected the FTUE onboarding pipeline, Menu Manager navigation stack, and in-game Expression/social systems.
+          </p>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-head">
+            <h3 class="timeline-company">Aternis Interactive</h3>
+            <span class="timeline-period">2021 — 2023</span>
+          </div>
+          <p class="timeline-role">Senior Game Programmer</p>
+          <p class="timeline-summary">
+            Engineered tactical combat mechanics, grid AI, and turn-loop architecture for <em>Crimson Tactics</em> on PC/Steam, alongside custom Unity editor tooling and Steamworks release pipelines.
+          </p>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-head">
+            <h3 class="timeline-company">Immersive Gamitronics</h3>
+            <span class="timeline-period">Earlier Experience</span>
+          </div>
+          <p class="timeline-role">Game Programmer</p>
+          <p class="timeline-summary">
+            Built interactive 3D simulations, gameplay modules, custom serialization utilities, and browser/SCORM WebGL deployment workflows.
+          </p>
+        </article>
+
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-head">
+            <h3 class="timeline-company">Personal &amp; Jam Projects</h3>
+            <span class="timeline-period">Ongoing</span>
+          </div>
+          <p class="timeline-role">Shuttle Up! &amp; Open-Source Utilities</p>
+          <p class="timeline-summary">
+            Rapid prototyping of local co-op physics games, deterministic state machine packages, and Unity Editor productivity scripts.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 7: Contact & Footer -->
+    <footer class="section-block" id="contact">
+      <div class="section-header">
+        <h2 class="section-title">Get in Touch // Collaborate</h2>
+        <span class="section-index">PUNE, IN</span>
+      </div>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <label class="sr-only" for="contact-name">Name</label>
+        <input class="form-input" id="contact-name" name="name" type="text" placeholder="Name" required />
+
+        <label class="sr-only" for="contact-email">Email</label>
+        <input class="form-input" id="contact-email" name="email" type="email" placeholder="Email" required />
+
+        <label class="sr-only" for="contact-message">Message</label>
+        <input class="form-input" id="contact-message" name="message" type="text" placeholder="Message" required />
+
+        <button type="submit" class="btn btn-primary">Submit Message</button>
+      </form>
+      <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+
+      <div class="footer-links" aria-label="Social and External Links">
+        <a class="footer-link" href="https://github.com/rjsndev" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          GitHub
+        </a>
+        <a class="footer-link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" data-placeholder-link="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          LinkedIn
+        </a>
+        <a class="footer-link" href="mailto:rajsoni.gamedev@example.com" data-placeholder-link="Email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-10 6L2 7" />
+          </svg>
+          Email
+        </a>
+        <a class="footer-link" href="#experience">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+          Resume (PDF)
+        </a>
+        <a class="footer-link" href="https://x.com" target="_blank" rel="noopener noreferrer" data-placeholder-link="Twitter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          Twitter
+        </a>
+      </div>
+
+      <p class="copyright">&copy; 2026 Raj Soni. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <!-- Project Technical Deep-Dive Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-eyebrow" id="modal-eyebrow">PROJECT DEEP-DIVE</div>
+          <h3 class="modal-title" id="modal-title">Title</h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close technical deep-dive">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
