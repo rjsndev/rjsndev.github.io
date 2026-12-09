@@ -2,22 +2,8 @@
   'use strict';
 
   /* ==========================================================================
-     1. Safe Single-Pass C# Syntax Highlighter
+     1. HTML Escaping Helper
      ========================================================================== */
-  const CSHARP_KEYWORDS = new Set([
-    'using', 'namespace', 'public', 'private', 'protected', 'internal',
-    'class', 'struct', 'interface', 'enum', 'sealed', 'readonly', 'static',
-    'async', 'await', 'void', 'return', 'if', 'else', 'switch', 'case',
-    'for', 'foreach', 'while', 'new', 'null', 'true', 'false', 'var', 'override'
-  ]);
-
-  const CSHARP_TYPES = new Set([
-    'MenuManager', 'MenuState', 'Stack', 'Dictionary', 'Task', 'UniTask',
-    'CancellationToken', 'FTUEPipeline', 'FTUEStep', 'IOnboardingRule',
-    'AIBehavior', 'TacticalGrid', 'ActionScore', 'UnitContext', 'GameObject',
-    'ScriptableObject', 'NetworkSync', 'ExpressionId', 'Vector3', 'int', 'float', 'bool', 'string'
-  ]);
-
   function escapeHtml(str) {
     return str
       .replace(/&/g, '&amp;')
@@ -25,46 +11,36 @@
       .replace(/>/g, '&gt;');
   }
 
-  function highlightCSharp(source) {
-    const tokenRegex = /(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b\d+(?:\.\d+)?f?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
-    let result = '';
-    let lastIndex = 0;
-    let match;
+  /* ==========================================================================
+     1B. Light / Dark Theme Toggle
+     ========================================================================== */
+  const THEME_STORAGE_KEY = 'portfolio-theme';
+  const themeToggleBtn = document.getElementById('theme-toggle');
 
-    while ((match = tokenRegex.exec(source)) !== null) {
-      if (match.index > lastIndex) {
-        result += escapeHtml(source.slice(lastIndex, match.index));
-      }
-
-      const token = match[0];
-      const escaped = escapeHtml(token);
-
-      if (token.startsWith('//')) {
-        result += `<span class="tok-com">${escaped}</span>`;
-      } else if (token.startsWith('"')) {
-        result += `<span class="tok-str">${escaped}</span>`;
-      } else if (/^\d/.test(token)) {
-        result += `<span class="tok-num">${escaped}</span>`;
-      } else if (CSHARP_KEYWORDS.has(token)) {
-        result += `<span class="tok-kw">${escaped}</span>`;
-      } else if (CSHARP_TYPES.has(token)) {
-        result += `<span class="tok-type">${escaped}</span>`;
-      } else {
-        const nextChar = source[tokenRegex.lastIndex];
-        if (nextChar === '(') {
-          result += `<span class="tok-fn">${escaped}</span>`;
-        } else {
-          result += escaped;
-        }
-      }
-
-      lastIndex = tokenRegex.lastIndex;
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    if (themeToggleBtn) {
+      themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+      themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      themeToggleBtn.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
     }
+  }
 
-    if (lastIndex < source.length) {
-      result += escapeHtml(source.slice(lastIndex));
-    }
-    return result;
+  const initialTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyTheme(initialTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
+    });
   }
 
   /* ==========================================================================
@@ -124,55 +100,59 @@
      ========================================================================== */
   const PROJECT_DETAILS = {
     indus: {
-      eyebrow: '01 / INDUS — AAA BATTLE ROYALE',
-      title: 'Indus — Core Systems & FTUE Architecture',
+      eyebrow: '01 / INDUS - AAA BATTLE ROYALE • SUPERGAMING PVT. LTD, PUNE',
+      title: 'Indus - Core Architecture, FTUE, Live-Ops & Expression Systems',
       metrics: [
         { val: 'Unity / C#', lbl: 'Engine & Language' },
         { val: 'Mobile AAA', lbl: 'Target Platform' },
-        { val: 'Full Ownership', lbl: 'FTUE & Expressions' }
+        { val: 'Oct 2023 – Present', lbl: 'Game Programmer' }
       ],
       summary:
-        'Engineered foundational lobby, onboarding, and social gameplay pipelines for a large-scale mobile battle royale supporting high concurrency and strict frame-time budgets.',
+        'Engineering high-performance systems for a massive-scale mobile AAA Battle Royale title at Supergaming Pvt. LTD, Pune - spanning Menu Manager architecture, modular gameplay frameworks, FTUE onboarding, live-ops monetization, and full technical ownership of the Expression System.',
       contributions: [
-        'Architected a deterministic, data-driven First-Time User Experience (FTUE) pipeline with checkpoint recovery across network interrupts.',
-        'Engineered the Menu Manager state machine and asynchronous view routing to keep lobby transitions responsive and leak-free.',
-        'Owned end-to-end implementation of in-game Expression & social systems, including loadout equip flows and networked emote triggers.'
-      ],
-      snippet: `// Checkpoint-resilient FTUE stage transition\nif (!session.HasCompletedFlag(step.CheckpointKey))\n{\n  await step.ActivateAsync(session, ct);\n  session.CommitCheckpoint(step.CheckpointKey);\n}`
+        'Core Systems & Architecture: Designed and maintained a robust Menu Manager to handle complex UI states, deep linking, and navigation across the game\'s ecosystem.',
+        'Modular Gameplay Frameworks: Developed modular systems for Content, Abilities, Game Modes, and User Session Management, providing a flexible and scalable framework.',
+        'User Experience & Live-Ops: Architected the First Time User Experience (FTUE) pipeline, streamlining the onboarding and tutorial flow, and developed a flexible Offer Popup System to support dynamic monetization and live-ops events.',
+        'System Ownership: Hold full technical ownership of the Expression System, overseeing the design, integration, and optimization of social interactions across both in-game and menu environments.'
+      ]
     },
     crimson: {
-      eyebrow: '02 / CRIMSON TACTICS — AA TACTICAL RPG',
-      title: 'Crimson Tactics — Tactical AI, Turn Loops & Steam Pipeline',
+      title: 'Crimson Tactics: The Rise of The White Banner',
       modalBg: 'assets/images/crimson-tactics-deepdive-bg.jpg',
       metrics: [
         { val: 'Unity / C#', lbl: 'Engine & Language' },
         { val: 'PC / Steam', lbl: 'Shipped Platform' },
-        { val: 'Steamworks', lbl: 'Release & Build Ops' }
+        { val: 'Aug 2021 – Oct 2023', lbl: 'Senior Game Programmer' }
       ],
       summary:
-        'Built core tactical RPG combat mechanics, deterministic turn-order evaluation, and technical-artist editor tooling for a shipped PC title on Steam.',
+        'Engineered core features and refined tactical RPG gameplay mechanics within an Agile framework at Aternis Interactive Pvt. LTD, Dehradun - alongside custom technical-artist tooling, architectural code reviews, and full-cycle Steamworks deployment.',
       contributions: [
-        'Implemented grid-based gameplay mechanics, utility-scoring tactical AI, and turn queue state synchronization.',
-        'Built custom Unity Inspector drawers and validation windows so designers and technical artists could author abilities safely.',
-        'Managed Steamworks SDK integration, depot builds, and Git branching/release hygiene across milestones.'
-      ]
+        'Project - Crimson Tactics (AA): Engineered core features and refined gameplay mechanics within an Agile framework.',
+        'Tool Development: Created custom editor tools for technical artists, significantly reducing asset integration time.',
+        'Technical Leadership: Conducted code reviews and provided architectural solutions for complex feature requirements and plugin extensions.',
+        'Deployment & Version Control: Managed the Git repository and handled full-cycle publishing to Steamworks.'
+      ],
+      link: {
+        label: 'View on Steam',
+        url: 'https://store.steampowered.com/app/1480810/Crimson_Tactics_The_Rise_of_The_White_Banner/'
+      }
     },
     shuttle: {
-      eyebrow: '03 / SHUTTLE UP! & CUSTOM TOOLS',
-      title: 'Shuttle Up! — Co-op Physics, Serialization & WebGL Pipelines',
+      eyebrow: '03 / SHUTTLE UP!, CUSTOM TOOLS & MULTI-PLATFORM DELIVERY',
+      title: 'Shuttle Up!, Editor Utilities & Mobile / Kiosk / WebGL Pipelines',
       metrics: [
         { val: 'Unity / C#', lbl: 'Engine & Language' },
-        { val: 'PC & WebGL', lbl: 'Distribution' },
-        { val: 'SCORM + Jam', lbl: 'Packaging & Prototyping' }
+        { val: 'iOS, Android, Kiosk, WebGL', lbl: 'Target Platforms' },
+        { val: 'Oct 2020 – Aug 2021+', lbl: 'Immersive Gamitronics & Jams' }
       ],
       summary:
-        'Rapidly prototyped local co-op physics gameplay alongside reusable Unity Editor automation, serialization utilities, and SCORM-compliant WebGL build tooling.',
+        'Combined rapid co-op physics prototyping and custom Unity Editor serialization utilities with production delivery experience from Immersive Gamitronics Pvt. LTD, Hyderabad - optimizing and shipping across Mobile, Kiosk, and enterprise WebGL SCORM Cloud pipelines.',
       contributions: [
-        'Developed responsive local multiplayer input handling and custom physics trajectory tuning for snappy arcade feel.',
-        'Authored custom serialization utilities and Unity Editor windows to eliminate repetitive scene and asset setup.',
-        'Optimized WebGL bundle footprint, asset compression, and automated SCORM/browser packaging pipelines.'
-      ],
-      snippet: `// Automated SCORM + WebGL build manifest hook\nBuildPipeline.BuildPlayer(levels, outputDir, BuildTarget.WebGL, opts);\nScormManifestWriter.Generate(outputDir, buildMetadata);`
+        'Cross-Platform Optimization: Developed and optimized builds for Mobile (iOS/Android), Kiosk applications, and WebGL.',
+        'Storefront Publishing: Managed successful publishing cycles on the Google Play Store and Apple App Store.',
+        'Enterprise Distribution: Deployed WebGL content to SCORM Cloud for enterprise-level distribution.',
+        'Gameplay & Editor Tooling: Built local co-op physics mechanics alongside custom Unity Editor tools and serialization scripts.'
+      ]
     }
   };
 
@@ -213,11 +193,18 @@
       .join('');
 
     const bulletsHtml = data.contributions.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
-    const snippetHtml = data.snippet
+    const linkHtml = data.link
       ? `
-      <div class="modal-section">
-        <h4>Architecture Excerpt</h4>
-        <pre class="modal-code"><code>${highlightCSharp(data.snippet)}</code></pre>
+      <div class="modal-actions">
+        <a
+          class="btn btn-primary modal-external-link"
+          href="${escapeHtml(data.link.url)}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>${escapeHtml(data.link.label)}</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
       </div>`
       : '';
 
@@ -231,7 +218,7 @@
         <h4>Key Engineering Contributions</h4>
         <ul>${bulletsHtml}</ul>
       </div>
-      ${snippetHtml}
+      ${linkHtml}
     `;
 
     modal.classList.add('is-open');
@@ -290,9 +277,9 @@
 
       const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
       const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-      window.location.href = `mailto:rajsoni.gamedev@example.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:rajsoni1232@gmail.com?subject=${subject}&body=${body}`;
 
-      formFeedback.textContent = `Opening your mail client for ${name}... (Update mailto address in index.html & script.js if needed.)`;
+      formFeedback.textContent = `Opening your mail client for ${name} (rajsoni1232@gmail.com)...`;
       formFeedback.className = 'form-feedback is-success';
       contactForm.reset();
     });
