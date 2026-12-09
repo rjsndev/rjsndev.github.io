@@ -95,6 +95,37 @@
     sectionTargets.forEach((sec) => observer.observe(sec));
   }
 
+  // Reveal sections smoothly on scroll
+  const revealSections = Array.from(document.querySelectorAll('.reveal-section'));
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (revealSections.length > 0 && 'IntersectionObserver' in window && !prefersReducedMotion) {
+    document.documentElement.classList.add('js-reveal-ready');
+
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -32px 0px' }
+    );
+
+    revealSections.forEach((sec) => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) {
+        sec.classList.add('is-revealed');
+      } else {
+        revealObserver.observe(sec);
+      }
+    });
+  } else {
+    revealSections.forEach((sec) => sec.classList.add('is-revealed'));
+  }
+
   /* ==========================================================================
      4. Section 3: Shipped Projects Technical Deep-Dive Modal
      ========================================================================== */
@@ -118,6 +149,8 @@
     },
     crimson: {
       title: 'Crimson Tactics: The Rise of The White Banner',
+      subtitle:
+        'Crimson Tactics: The Rise of The White Banner brings you an epic adventure in the form of a turn-based tactical RPG. Set in a medieval high fantasy world, witness a massive political disruption through the lives of different characters and fight for the fate of Wendalle.',
       modalBg: 'assets/images/crimson-tactics-deepdive-bg.jpg',
       metrics: [
         { val: 'Unity / C#', lbl: 'Engine & Language' },
@@ -127,10 +160,10 @@
       summary:
         'Engineered core features and refined tactical RPG gameplay mechanics within an Agile framework at Aternis Interactive Pvt. LTD, Dehradun - alongside custom technical-artist tooling, architectural code reviews, and full-cycle Steamworks deployment.',
       contributions: [
-        'Project - Crimson Tactics (AA): Engineered core features and refined gameplay mechanics within an Agile framework.',
+        'Project: Engineered core features and refined gameplay mechanics within an Agile framework.',
         'Tool Development: Created custom editor tools for technical artists, significantly reducing asset integration time.',
         'Technical Leadership: Conducted code reviews and provided architectural solutions for complex feature requirements and plugin extensions.',
-        'Deployment & Version Control: Managed the Git repository and handled full-cycle publishing to Steamworks.'
+        'Deployment & Version Control: Handled full-cycle publishing to Steamworks and managed the Git repository.'
       ],
       link: {
         label: 'View on Steam',
@@ -160,6 +193,7 @@
   const modalDialog = modal ? modal.querySelector('.modal-dialog') : null;
   const modalEyebrow = document.getElementById('modal-eyebrow');
   const modalTitle = document.getElementById('modal-title');
+  const modalSubtitle = document.getElementById('modal-subtitle');
   const modalBody = document.getElementById('modal-body');
   const modalCloseBtn = document.getElementById('modal-close');
   let lastFocusedCard = null;
@@ -179,8 +213,15 @@
     }
 
     lastFocusedCard = triggerEl || null;
-    modalEyebrow.textContent = data.eyebrow;
+    if (modalEyebrow) {
+      modalEyebrow.textContent = data.eyebrow || '';
+      modalEyebrow.hidden = !data.eyebrow;
+    }
     modalTitle.textContent = data.title;
+    if (modalSubtitle) {
+      modalSubtitle.textContent = data.subtitle || '';
+      modalSubtitle.hidden = !data.subtitle;
+    }
 
     const metricsHtml = data.metrics
       .map(
@@ -246,42 +287,6 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeProjectModal();
-    });
-  }
-
-  /* ==========================================================================
-     4. Contact Form Handling (Static-Site Safe)
-     ========================================================================== */
-  const contactForm = document.getElementById('contact-form');
-  const formFeedback = document.getElementById('form-feedback');
-
-  if (contactForm && formFeedback) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('contact-name').value.trim();
-      const email = document.getElementById('contact-email').value.trim();
-      const message = document.getElementById('contact-message').value.trim();
-
-      if (!name || !email || !message) {
-        formFeedback.textContent = 'Please fill in Name, Email, and Message before submitting.';
-        formFeedback.className = 'form-feedback is-error';
-        return;
-      }
-
-      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if (!emailValid) {
-        formFeedback.textContent = 'Please enter a valid email address.';
-        formFeedback.className = 'form-feedback is-error';
-        return;
-      }
-
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-      const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-      window.location.href = `mailto:rajsoni1232@gmail.com?subject=${subject}&body=${body}`;
-
-      formFeedback.textContent = `Opening your mail client for ${name} (rajsoni1232@gmail.com)...`;
-      formFeedback.className = 'form-feedback is-success';
-      contactForm.reset();
     });
   }
 })();
