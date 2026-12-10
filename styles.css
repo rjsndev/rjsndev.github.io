@@ -442,6 +442,11 @@ a {
   border-top: 1px solid var(--border);
 }
 
+/* keep the status a capsule, not a full-width row */
+.mobile-drawer-meta .status-pill {
+  align-self: flex-start;
+}
+
 /* ==========================================================================
    Main Architectural Frame & Sections
    ========================================================================== */
@@ -1314,7 +1319,8 @@ a {
    ========================================================================== */
 
 @media (max-width: 1060px) {
-  .status-pill {
+  /* header pill only: the drawer keeps its own copy of the status */
+  .header-actions .status-pill {
     display: none;
   }
 
@@ -1335,6 +1341,12 @@ a {
   .modal-dialog.has-bg-image .modal-header > div,
   .modal-dialog.has-bg-image .modal-body > * {
     max-width: 100%;
+  }
+}
+
+@media (min-width: 440px) and (max-width: 1060px) {
+  .header-actions .status-pill {
+    display: inline-flex;
   }
 }
 
