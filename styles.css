@@ -36,6 +36,9 @@
   /* Cursor glow behind the interactive grid */
   --grid-glow: rgba(37, 99, 235, 0.29);
 
+  /* Lighter step of the accent, for emphasised inline text */
+  --accent-tint: #3b82f6;
+
   /* Borders & Lines */
   --border: #dce3ec;
   --border-strong: #cbd5e1;
@@ -84,6 +87,8 @@
   --btn-primary-hover: #ffffff;
 
   --grid-glow: rgba(96, 165, 250, 0.22);
+
+  --accent-tint: #93c5fd;
 
   --border: #222227;
   --border-strong: #32323a;
@@ -495,9 +500,13 @@ a {
   color: var(--text-secondary);
 }
 
+.intro-name {
+  color: var(--accent);
+}
+
 .intro-summary strong {
-  color: var(--text-primary);
-  font-weight: 600;
+  color: var(--accent-tint);
+  font-weight: 700;
 }
 
 .scroll-cue {
