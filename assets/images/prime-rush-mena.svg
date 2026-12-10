@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="Prime Rush MENA artwork">
+  <rect width="480" height="300" fill="#0B1220" />
+  <g stroke="#1E293B" stroke-width="1">
+    <path d="M0 60H480M0 120H480M0 180H480M0 240H480" />
+    <path d="M60 0V300M120 0V300M180 0V300M240 0V300M300 0V300M360 0V300M420 0V300" />
+  </g>
+  <g fill="none" stroke="#F59E0B">
+    <circle cx="240" cy="146" r="84" stroke-opacity="0.75" stroke-width="1.5" />
+    <circle cx="240" cy="146" r="54" stroke-opacity="0.35" stroke-dasharray="5 4" />
+    <ellipse cx="240" cy="146" rx="84" ry="28" stroke-opacity="0.32" />
+    <polygon points="240,86 292,146 240,206 188,146" stroke-opacity="0.55" stroke-width="1.5" />
+  </g>
+  <circle cx="240" cy="86" r="4.5" fill="#F59E0B" />
+  <circle cx="292" cy="146" r="4.5" fill="#FBBF24" />
+  <circle cx="188" cy="146" r="4.5" fill="#FBBF24" />
+  <circle cx="240" cy="206" r="4.5" fill="#F59E0B" />
+  <rect x="34" y="40" width="116" height="30" rx="4" fill="#111B2E" stroke="#F59E0B" stroke-opacity="0.7" />
+  <text x="46" y="59" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="11">REGION: MENA</text>
+</svg>

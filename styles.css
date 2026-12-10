@@ -746,6 +746,14 @@ a {
   transition: transform 0.35s var(--ease);
 }
 
+.project-thumb img.indus-thumb {
+  object-position: center 42%;
+}
+
+.project-thumb img.latam-thumb {
+  object-position: center 45%;
+}
+
 .project-card:hover .project-thumb img {
   transform: scale(1.04);
 }
@@ -976,9 +984,7 @@ a {
 
 .modal-dialog {
   width: 100%;
-  /* content-sized: overview-only panels stay compact instead of leaving a
-     dead area under the button, long ones still cap out and scroll */
-  height: auto;
+  height: 100%;
   max-width: none;
   max-height: 100%;
   display: flex;
@@ -1001,16 +1007,16 @@ a {
   justify-content: space-between;
   gap: 20px;
   padding: 26px 34px 20px;
-  border-bottom: 1px solid var(--border);
 }
 
-.modal-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  font-weight: 600;
-  margin-bottom: 6px;
+.modal-header::after {
+  content: '';
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--border);
 }
 
 .modal-title {
@@ -1096,22 +1102,52 @@ a {
     ),
     var(--modal-bg-image);
   background-size: cover;
-  background-position: 82% 20%;
+  background-position: var(--modal-bg-pos, 82% 20%);
   border-color: rgba(148, 163, 184, 0.3);
 }
 
 .modal-dialog.has-bg-image .modal-header {
-  position: static;
+  position: relative;
   background: transparent;
-  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+
+.modal-dialog.has-bg-image .modal-header::after {
+  right: auto;
+  width: calc((100% - 68px) * 0.54);
+  background-color: rgba(255, 255, 255, 0.18);
 }
 
 .modal-dialog.has-bg-image .modal-header > div {
-  max-width: 58%;
+  max-width: 54%;
 }
 
-.modal-dialog.has-bg-image .modal-eyebrow {
-  color: #7dd3fc;
+.modal-dialog.has-bg-image.modal-align-right {
+  background-image:
+    linear-gradient(
+      270deg,
+      rgba(15, 23, 42, 0.88) 0%,
+      rgba(15, 23, 42, 0.74) 48%,
+      rgba(15, 23, 42, 0.16) 66%,
+      transparent 100%
+    ),
+    var(--modal-bg-image);
+}
+
+.modal-dialog.has-bg-image.modal-align-right .modal-header::after {
+  left: calc(34px + (100% - 68px) * 0.42);
+  right: 34px;
+  width: auto;
+}
+
+.modal-dialog.has-bg-image.modal-align-right .modal-header > div {
+  max-width: none;
+  margin-left: 42%;
+  flex: 1;
+}
+
+.modal-dialog.has-bg-image.modal-align-right .modal-body > * {
+  max-width: none;
+  margin-left: 42%;
 }
 
 .modal-dialog.has-bg-image .modal-title {
@@ -1168,6 +1204,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  margin-top: auto;
 }
 
 .modal-shot {
@@ -1205,7 +1242,12 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  margin-top: auto;
   padding-top: 4px;
+}
+
+.modal-screenshots + .modal-actions {
+  margin-top: 0;
 }
 
 .modal-dialog.has-bg-image .modal-external-link {
@@ -1328,7 +1370,8 @@ a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .modal-dialog.has-bg-image {
+  .modal-dialog.has-bg-image,
+  .modal-dialog.has-bg-image.modal-align-right {
     background-image:
       linear-gradient(
         180deg,
@@ -1339,8 +1382,18 @@ a {
   }
 
   .modal-dialog.has-bg-image .modal-header > div,
-  .modal-dialog.has-bg-image .modal-body > * {
+  .modal-dialog.has-bg-image .modal-body > *,
+  .modal-dialog.has-bg-image.modal-align-right .modal-header > div,
+  .modal-dialog.has-bg-image.modal-align-right .modal-body > * {
     max-width: 100%;
+    margin-left: 0;
+  }
+
+  .modal-dialog.has-bg-image .modal-header::after,
+  .modal-dialog.has-bg-image.modal-align-right .modal-header::after {
+    left: 34px;
+    right: 34px;
+    width: auto;
   }
 }
 
@@ -1437,12 +1490,16 @@ a {
     gap: 12px;
   }
 
-  .modal-title {
-    font-size: 19px;
+  .modal-header::after,
+  .modal-dialog.has-bg-image .modal-header::after,
+  .modal-dialog.has-bg-image.modal-align-right .modal-header::after {
+    left: 18px;
+    right: 18px;
+    width: auto;
   }
 
-  .modal-eyebrow {
-    font-size: 11px;
+  .modal-title {
+    font-size: 19px;
   }
 
   .modal-body {

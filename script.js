@@ -131,8 +131,12 @@
      ========================================================================== */
   const PROJECT_DETAILS = {
     indus: {
-      eyebrow: '01 / INDUS - AAA BATTLE ROYALE • SUPERGAMING PVT. LTD, PUNE',
       title: 'Indus - Core Architecture, FTUE, Live-Ops & Expression Systems',
+      subtitle:
+        'Indus Battle Royale is an Indo-futuristic battle royale set on the mysterious floating island of Virlok. Drop in as a Mythwalker, outlast rival squads, or seize the galaxy\'s rarest resource, Cosmium, to claim victory on your own terms.',
+      modalBg: 'assets/images/indus-deepdive-bg.webp',
+      modalBgPos: '20% center',
+      modalAlign: 'right',
       summary:
         'Engineering high-performance systems for a massive-scale mobile AAA Battle Royale title at Supergaming Pvt. LTD, Pune - spanning Menu Manager architecture, modular gameplay frameworks, FTUE onboarding, live-ops monetization, and full technical ownership of the Expression System.',
       contributions: [
@@ -179,7 +183,6 @@
       }
     },
     shuttle: {
-      eyebrow: '03 / SHUTTLE UP!, CUSTOM TOOLS & MULTI-PLATFORM DELIVERY',
       title: 'Shuttle Up!, Editor Utilities & Mobile / Kiosk / WebGL Pipelines',
       summary:
         'Combined rapid co-op physics prototyping and custom Unity Editor serialization utilities with production delivery experience from Immersive Gamitronics Pvt. LTD, Hyderabad - optimizing and shipping across Mobile, Kiosk, and enterprise WebGL SCORM Cloud pipelines.',
@@ -191,31 +194,101 @@
       ]
     },
     'prime-rush-global': {
-      eyebrow: 'SUPERGAMING PVT. LTD, PUNE • MOBILE BATTLE ROYALE / EXTRACTION',
       title: 'Prime Rush: Global',
       subtitle:
         "The global release of SuperGaming's mobile battle royale: 10-15 minute matches across the Lighthouse map, with a dual win condition - outlast every squad or extract Cosmium.",
       summary:
         "Prime Rush is SuperGaming's next-gen mobile battle royale and extraction shooter, running on the studio's SuperPlatform live-ops backend. Squads drop into the Lighthouse map, loot weapons and abilities, and win either by surviving to the final circle or by extracting Cosmium. The title ships with seasonal battle passes, ranked play and 4v4 mini-TDM on Favela, and is the global release of the battle royale SuperGaming built as Indus.",
+      screenshots: [
+        {
+          src: 'assets/images/prime-rush-global/play-01.jpg',
+          alt: 'Three Frostlands heroes in winter gear on a snowy mountain ridge with Enter the Frostlands banner'
+        },
+        {
+          src: 'assets/images/prime-rush-global/play-02.jpg',
+          alt: 'Coastal view of the Bigger Lighthouse map featuring the sci-fi tower, city skyline, and suspension bridge'
+        },
+        {
+          src: 'assets/images/prime-rush-global/play-03.jpg',
+          alt: 'Four-player squad skydiving with yellow and purple drop trails over the island battleground'
+        },
+        {
+          src: 'assets/images/prime-rush-global/play-04.jpg',
+          alt: 'Avatar customization screen highlighting the Legendary Inferno Avatar skin'
+        }
+      ],
       link: {
         label: 'View on Google Play',
         url: 'https://play.google.com/store/apps/details?id=com.indusgame.play'
       }
     },
     'prime-rush-latam': {
-      eyebrow: 'SUPERGAMING & SPACECAPS (LOUD) • MOBILE BATTLE ROYALE / EXTRACTION',
       title: 'Prime Rush: LATAM',
       subtitle:
         'Built with Spacecaps - the parent company of LOUD - for Brazil and Latin America: the Mare battleground, local heroes and creators, and the same survive-or-extract win condition.',
+      modalBg: 'assets/images/prime-rush-latam-deepdive-bg.webp',
+      modalBgPos: 'center 35%',
       summary:
         'Prime Rush launched in Brazil with SuperGaming and Spacecaps (LOUD), built with direct feedback from Brazilian players and creators. Matches run 10-15 minutes across Mare - a battleground of Brazilian landmarks such as Torre de TV, Condominio and Beira-Mar - with the same dual win path as the global build, plus Ranked seasons, battle passes and limited-time modes. It runs on SuperPlatform with support for Android 7+ (4 GB RAM) and iOS 15+, targeting a stable 40 FPS on low-end devices and up to 60 FPS on mid-to-high-end phones.',
+      screenshots: [
+        {
+          src: 'assets/images/prime-rush-latam/play-01.jpg',
+          alt: 'Three Frostlands heroes on a snowy mountain ridge in the Portuguese LATAM release'
+        },
+        {
+          src: 'assets/images/prime-rush-latam/play-02.jpg',
+          alt: 'Coastal overview of the expanded Mare map showing landmarks, bridge, and skyline'
+        },
+        {
+          src: 'assets/images/prime-rush-latam/play-03.jpg',
+          alt: 'Squad skydiving with yellow and purple trails above the Mare island'
+        },
+        {
+          src: 'assets/images/prime-rush-latam/play-04.jpg',
+          alt: 'Portuguese customization screen showcasing the Legendary Inferno Avatar skin'
+        }
+      ],
       link: {
         label: 'View on Google Play',
         url: 'https://play.google.com/store/apps/details?id=gg.primerush.play'
       }
     },
+    'prime-rush-mena': {
+      title: 'Prime Rush: MENA',
+      subtitle:
+        'Prime Rush: MENA is a regional mobile battle royale and extraction shooter built by SuperGaming in partnership with PlayHera for the Middle East and North Africa. Drop into Gulf-inspired arenas like Eshra for fast 10-15 minute matches, customize tactical hero abilities, and win by outlasting every squad or extracting Cosmium.',
+      summary:
+        'Engineered on SuperGaming\'s high-performance mobile shooter architecture and SuperPlatform live-ops backend for MENA players - supporting Battle Royale, 12v12 Domination, seasonal battle passes, and localized regional content.',
+      contributions: [
+        'Core Systems & Architecture: Maintained and scaled the Menu Manager across regional live-ops hubs, complex UI states, deep linking, and multi-mode navigation.',
+        'Modular Gameplay Frameworks: Extended modular systems for Content, Abilities, Game Modes (Battle Royale & 12v12 Domination), and User Session Management.',
+        'User Experience & Live-Ops: Adapted the First Time User Experience (FTUE) onboarding pipeline and flexible Offer Popup System for localized monetization and regional events.',
+        'System Ownership: Owned integration and optimization of the Expression System and social interactions across lobby and in-match environments.'
+      ],
+      screenshots: [
+        {
+          src: 'assets/images/prime-rush-mena/play-01.jpg',
+          alt: 'Hero skydiving with purple jet trails toward desert landmarks in Diriyah'
+        },
+        {
+          src: 'assets/images/prime-rush-mena/play-02.jpg',
+          alt: 'Third-person squad battle royale gameplay inside a desert compound with mobile HUD'
+        },
+        {
+          src: 'assets/images/prime-rush-mena/play-03.jpg',
+          alt: 'Arabic-localized New Era Prime Pass screen featuring the Sultan character skin'
+        },
+        {
+          src: 'assets/images/prime-rush-mena/play-04.jpg',
+          alt: 'Squad fighting around a glowing Cosmium cube in a desert palm oasis'
+        }
+      ],
+      link: {
+        label: 'View on Google Play',
+        url: 'https://play.google.com/store/apps/details?id=com.playhera.primerush'
+      }
+    },
     'battle-stars': {
-      eyebrow: 'SUPERGAMING PVT. LTD, PUNE • 4V4 MULTIPLAYER SHOOTER',
       title: 'Battle Stars',
       subtitle:
         "SuperGaming's fast-paced mobile hero shooter: 4v4 team deathmatch, three-player squad battles and battle royale across India-inspired maps and heroes.",
@@ -223,12 +296,29 @@
         "Battle Stars is SuperGaming's mobile multiplayer shooter, built in Unity on the studio's SuperPlatform stack for matchmaking, play data and monetisation. It launched in May 2023 with 14 heroes, added an Aamchi Mumbai battle royale map and local characters such as Patil alongside a Techno Gamerz collaboration hero, and was named Best Made in India Game in Google Play's Best of 2023. The store listings have since been retired."
     },
     'prime-heroes': {
-      eyebrow: 'SUPERGAMING PVT. LTD, PUNE • IN DEVELOPMENT',
-      title: 'Prime Heroes',
+      title: 'Prime Heroes: PvP Hero Shooter',
       subtitle:
-        "A team hero shooter set in SuperGaming's Prime universe: pick a side, pick a hero, and fight to capture the crown sites.",
+        'Pick your hero, grab the Blackbox, and cash out before anyone else. A fast-paced mobile PvP hero shooter with 6 unique heroes and 10-minute squad matches.',
       summary:
-        "Prime Heroes is SuperGaming's team-based hero shooter, built as a Roblox-exclusive experience inside the studio's original Prime universe. Players choose a faction and a hero, then fight to capture crown sites, with new heroes arriving season by season - six at early access and sixteen more in development. A mobile PvP hero shooter release is also listed on Google Play with pre-registration open.",
+        'Prime Heroes is SuperGaming\'s fast-paced mobile PvP hero shooter built around Cashout mode: squads race to grab Blackboxes dropping across the Fallen arena, deliver them to Decryption Terminals, defend against steals, and cash out toward 3,000 points (or the highest score at the 10-minute mark). Choose from 6 heroes with distinct abilities and Ultimates - Ronin, Snowbird, Knox, SirTaj, Phoenix, and Kawai - paired with 3 switchable loadouts of 2 guns and 1 throwable.',
+      screenshots: [
+        {
+          src: 'assets/images/prime-heroes/play-01.jpg',
+          alt: 'Sir Taj firing a pistol against katana-wielding Ronin in the Fallen arena'
+        },
+        {
+          src: 'assets/images/prime-heroes/play-02.jpg',
+          alt: 'Third-person squad battle gameplay as Ronin with pickup objective and match scoreboard HUD'
+        },
+        {
+          src: 'assets/images/prime-heroes/play-03.jpg',
+          alt: 'Hero roster showcase featuring Sir Taj, Ronin, Sheriff, Gameboi, Raphael, and Knox'
+        },
+        {
+          src: 'assets/images/prime-heroes/play-04.jpg',
+          alt: 'Weapon customization screen highlighting the Legendary Dragons Blood fire rifle'
+        }
+      ],
       link: {
         label: 'Pre-register on Google Play',
         url: 'https://play.google.com/store/apps/details?id=com.primeheroes.game'
@@ -238,7 +328,6 @@
 
   const modal = document.getElementById('project-modal');
   const modalDialog = modal ? modal.querySelector('.modal-dialog') : null;
-  const modalEyebrow = document.getElementById('modal-eyebrow');
   const modalTitle = document.getElementById('modal-title');
   const modalSubtitle = document.getElementById('modal-subtitle');
   const modalBody = document.getElementById('modal-body');
@@ -273,19 +362,22 @@
     if (modalDialog) {
       if (data.modalBg) {
         modalDialog.classList.add('has-bg-image');
+        modalDialog.classList.toggle('modal-align-right', data.modalAlign === 'right');
         modalDialog.style.setProperty('--modal-bg-image', `url("${data.modalBg}")`);
+        if (data.modalBgPos) {
+          modalDialog.style.setProperty('--modal-bg-pos', data.modalBgPos);
+        } else {
+          modalDialog.style.removeProperty('--modal-bg-pos');
+        }
       } else {
-        modalDialog.classList.remove('has-bg-image');
+        modalDialog.classList.remove('has-bg-image', 'modal-align-right');
         modalDialog.style.removeProperty('--modal-bg-image');
+        modalDialog.style.removeProperty('--modal-bg-pos');
       }
     }
 
     lastFocusedCard = triggerEl || null;
     restoreFocusOnClose = Boolean(openedViaKeyboard);
-    if (modalEyebrow) {
-      modalEyebrow.textContent = data.eyebrow || '';
-      modalEyebrow.hidden = !data.eyebrow;
-    }
     modalTitle.textContent = data.title;
     if (modalSubtitle) {
       modalSubtitle.textContent = data.subtitle || '';
@@ -300,10 +392,15 @@
       </div>`
       : '';
 
+    const galleryHeading =
+      data.link && data.link.url && data.link.url.includes('steampowered.com')
+        ? 'Screenshots from Steam'
+        : 'Screenshots from Google Play';
+
     const galleryHtml = data.screenshots && data.screenshots.length
       ? `
       <div class="modal-section modal-screenshots">
-        <h4>Screenshots from Steam</h4>
+        <h4>${galleryHeading}</h4>
         <div class="modal-gallery">
           ${data.screenshots
             .map(
