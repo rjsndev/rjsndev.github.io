@@ -141,7 +141,7 @@
         'Engineering high-performance systems for a massive-scale mobile AAA Battle Royale title at Supergaming Pvt. LTD, Pune - spanning Menu Manager architecture, modular gameplay frameworks, FTUE onboarding, live-ops monetization, and full technical ownership of the Expression System.',
       contributions: [
         'Core Systems & Architecture: Designed and maintained a robust Menu Manager to handle complex UI states, deep linking, and navigation across the game\'s ecosystem.',
-        'Modular Gameplay Frameworks: Developed modular systems for Content, Abilities, Game Modes, and User Session Management, providing a flexible and scalable framework.',
+        'Modular Gameplay Frameworks: Developed modular systems for content, game modes, and user sessions.',
         'User Experience & Live-Ops: Architected the First Time User Experience (FTUE) pipeline, streamlining the onboarding and tutorial flow, and developed a flexible Offer Popup System to support dynamic monetization and live-ops events.',
         'System Ownership: Hold full technical ownership of the Expression System, overseeing the design, integration, and optimization of social interactions across both in-game and menu environments.'
       ]
@@ -196,11 +196,17 @@
     'prime-rush-global': {
       title: 'Prime Rush: Global',
       subtitle:
-        "The global release of SuperGaming's mobile battle royale: 10-15 minute matches across the Lighthouse map, with a dual win condition - outlast every squad or extract Cosmium.",
+        'The worldwide release of Indus for mobile. On Lighthouse, squads can win by outlasting the competition or extracting Cosmium.',
       modalBg: 'assets/images/prime-rush-global-deepdive-bg.webp',
       modalBgPos: '65% center',
       summary:
-        "Prime Rush is SuperGaming's next-gen mobile battle royale and extraction shooter, running on the studio's SuperPlatform live-ops backend. Squads drop into the Lighthouse map, loot weapons and abilities, and win either by surviving to the final circle or by extracting Cosmium. The title ships with seasonal battle passes, ranked play and 4v4 mini-TDM on Favela, and is the global release of the battle royale SuperGaming built as Indus.",
+        "Prime Rush: Global pairs 10–15 minute battle royale matches with ranked play, seasonal battle passes, and 4v4 mini team deathmatch on Favela. It builds on SuperGaming's Indus client and SuperPlatform live-ops backend. My work focused on the shared client systems behind onboarding, menus, live events, and player expression.",
+      contributions: [
+        'Menu Architecture: Built and refactored Menu Manager v2, integrated ranked navigation, and reworked the game mode selection screen.',
+        'Player Onboarding: Built first-time player tutorials with in-world objective markers and path guidance, added A/B testing for tutorial variants, and extended onboarding to Extraction mode.',
+        'Live-Ops UI: Built the announcement system and notification badges, added deep links from offers to the relevant store screens, and made content visibility configurable remotely.',
+        'Player Expression: Built emotes for the lobby, in-match play, and match-end screens, added stickers, and integrated emotes with battle pass rewards.'
+      ],
       screenshots: [
         {
           src: 'assets/images/prime-rush-global/play-01.jpg',
@@ -227,11 +233,16 @@
     'prime-rush-latam': {
       title: 'Prime Rush: LATAM',
       subtitle:
-        'Built with Spacecaps - the parent company of LOUD - for Brazil and Latin America: the Mare battleground, local heroes and creators, and the same survive-or-extract win condition.',
+        'A Brazil-first release from SuperGaming and Spacecaps (LOUD), featuring the Maré battleground and Brazilian Portuguese localization.',
       modalBg: 'assets/images/prime-rush-latam-deepdive-bg.webp',
       modalBgPos: 'center 35%',
       summary:
-        'Prime Rush launched in Brazil with SuperGaming and Spacecaps (LOUD), built with direct feedback from Brazilian players and creators. Matches run 10-15 minutes across Mare - a battleground of Brazilian landmarks such as Torre de TV, Condominio and Beira-Mar - with the same dual win path as the global build, plus Ranked seasons, battle passes and limited-time modes. It runs on SuperPlatform with support for Android 7+ (4 GB RAM) and iOS 15+, targeting a stable 40 FPS on low-end devices and up to 60 FPS on mid-to-high-end phones.',
+        'Shaped by feedback from Brazilian players and creators, Prime Rush: LATAM brings 10–15 minute survive-or-extract matches to Maré, alongside ranked play, localized seasonal rewards, and 4v4 team deathmatch on Favela. My release work focused on adapting how Brazilian players learn the game and progress through quests.',
+      contributions: [
+        'Brazilian Onboarding: Adapted the revamped first-time player tutorial (FTUE v2) for the Brazil build.',
+        'Brazil Edition Quests: Implemented the Brazil-specific variant of the shared Quests feature.',
+        'Shared Localization Tooling: Updated the tool that exports localization terms from the shared Indus client.'
+      ],
       screenshots: [
         {
           src: 'assets/images/prime-rush-latam/play-01.jpg',
@@ -239,11 +250,11 @@
         },
         {
           src: 'assets/images/prime-rush-latam/play-02.jpg',
-          alt: 'Coastal overview of the expanded Mare map showing landmarks, bridge, and skyline'
+          alt: 'Coastal overview of the expanded Maré map showing landmarks, bridge, and skyline'
         },
         {
           src: 'assets/images/prime-rush-latam/play-03.jpg',
-          alt: 'Squad skydiving with yellow and purple trails above the Mare island'
+          alt: 'Squad skydiving with yellow and purple trails above the Maré battleground'
         },
         {
           src: 'assets/images/prime-rush-latam/play-04.jpg',
@@ -261,10 +272,10 @@
         'Prime Rush: MENA is a regional mobile battle royale and extraction shooter built by SuperGaming in partnership with PlayHera for the Middle East and North Africa. Drop into Gulf-inspired arenas like Eshra for fast 10-15 minute matches, customize tactical hero abilities, and win by outlasting every squad or extracting Cosmium.',
       modalBg: 'assets/images/prime-rush-mena-deepdive-bg.webp',
       summary:
-        'Engineered on SuperGaming\'s high-performance mobile shooter architecture and SuperPlatform live-ops backend for MENA players - supporting Battle Royale, 12v12 Domination, seasonal battle passes, and localized regional content.',
+        "The MENA release runs on SuperGaming's mobile shooter architecture and SuperPlatform live-ops backend. It includes Battle Royale, 12v12 Domination, seasonal battle passes, and localized content.",
       contributions: [
         'Core Systems & Architecture: Maintained and scaled the Menu Manager across regional live-ops hubs, complex UI states, deep linking, and multi-mode navigation.',
-        'Modular Gameplay Frameworks: Extended modular systems for Content, Abilities, Game Modes (Battle Royale & 12v12 Domination), and User Session Management.',
+        'Modular Gameplay Frameworks: Extended the content, Battle Royale, and user session frameworks for the regional client.',
         'User Experience & Live-Ops: Adapted the First Time User Experience (FTUE) onboarding pipeline and flexible Offer Popup System for localized monetization and regional events.',
         'System Ownership: Owned integration and optimization of the Expression System and social interactions across lobby and in-match environments.'
       ],
@@ -299,14 +310,29 @@
       modalBgPos: '38% center',
       modalAlign: 'right',
       summary:
-        "Battle Stars is SuperGaming's mobile multiplayer shooter, built in Unity on the studio's SuperPlatform stack for matchmaking, play data and monetisation. It launched in May 2023 with 14 heroes, added an Aamchi Mumbai battle royale map and local characters such as Patil alongside a Techno Gamerz collaboration hero, and was named Best Made in India Game in Google Play's Best of 2023. The store listings have since been retired."
+        "Battle Stars is SuperGaming's Unity-based mobile hero shooter and was named Best Made in India Game in Google Play's Best of 2023. I worked on the Delhi Diwali update in October and November 2023, building a distance-based culling system, helping ship the seasonal maps and lobby, and fixing crashes during spawn and match loading.",
+      contributions: [
+        'Runtime Culling: Built a custom system using Unity’s CullingGroup API to hide distant characters, map objects, and projectiles. Tracked moving objects and tuned culling radii by object type.',
+        'Visibility & Rejoin Fixes: Rolled out culling across the Delhi and Mumbai battle royale maps. Fixed invisible players and buildings, lost character position data on rejoin, and shadows being culled separately from their geometry.',
+        'Delhi Diwali & Dark Techno: Built the seasonal map variants and Squad Up lobby scenes, set up night lighting and post-processing, and integrated event cosmetics such as the Diwali grenade.',
+        'Seasonal Content Delivery: Put the event maps in a dedicated remote Unity Addressables group so they could be delivered separately from the base build. Fixed missing asset references.',
+        'Spawn & Match-Load Stability: Fixed crashes by moving weapon initialization into player setup and preparing bullet pools at level start instead of on weapon switches.'
+      ]
     },
     'prime-heroes': {
       title: 'Prime Heroes: PvP Hero Shooter',
       subtitle:
-        'Pick your hero, grab the Blackbox, and cash out before anyone else. A fast-paced mobile PvP hero shooter with 6 unique heroes and 10-minute squad matches.',
+        'Six heroes with distinct abilities and Ultimates fight to steal, defend, and cash out Blackboxes in 10-minute squad matches.',
       summary:
-        'Prime Heroes is SuperGaming\'s fast-paced mobile PvP hero shooter built around Cashout mode: squads race to grab Blackboxes dropping across the Fallen arena, deliver them to Decryption Terminals, defend against steals, and cash out toward 3,000 points (or the highest score at the 10-minute mark). Choose from 6 heroes with distinct abilities and Ultimates - Ronin, Snowbird, Knox, SirTaj, Phoenix, and Kawai - paired with 3 switchable loadouts of 2 guns and 1 throwable.',
+        'Prime Heroes is built around Cashout on Fallen: squads carry Blackboxes to Decryption Terminals and defend them from rivals. The first squad to 3,000 points wins, or the leader wins when time expires. Players can switch between three weapon loadouts. This deep dive also covers my related hero-system and 12v12 Domination work across the Indus and Prime Rush projects.',
+      contributions: [
+        'Hero Ability Systems: Built client-side ability management, including the ability catalogue, modifiers, and equip flows. Added automatic abilities and their in-match HUD feedback.',
+        'Character & Loadout UI: Added ability previews and descriptions to the character and loadout screens, with ability-type filters and feedback for purchasing and equipping abilities.',
+        'Ability Onboarding & Analytics: Added tutorials for selecting and equipping abilities and instrumented loadout interactions and in-match ability use.',
+        'Hero Combat & Presentation: Worked on melee combos and deflection, integrated voice lines for Ronin, and implemented the Ability Overcharger interactable.',
+        'Domination HUD & Capture Feedback: Built the control-point HUD, floating objective markers, and zone visuals. Updated capture feedback and fixed bugs in control-point ownership.',
+        'Domination Match Flow & Results: Worked on the lobby camera, match-start transitions, and spawn setup. Built the scoreboard and match overview, and fixed issues in Easy Domination.'
+      ],
       screenshots: [
         {
           src: 'assets/images/prime-heroes/play-01.jpg',
