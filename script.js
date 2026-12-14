@@ -129,8 +129,16 @@
   /* ==========================================================================
      4. Section 3: Shipped Projects Technical Deep-Dive Modal
      ========================================================================== */
+  const PLATFORM_INFO = {
+    steam: { name: 'Steam', icon: 'assets/icons/steam.ico' },
+    googlePlay: { name: 'Google Play', icon: 'assets/icons/google-play.svg' },
+    appStore: { name: 'App Store', icon: 'assets/icons/app-store.png' }
+  };
+  const MOBILE_PLATFORMS = ['googlePlay', 'appStore'];
+
   const PROJECT_DETAILS = {
     indus: {
+      platforms: MOBILE_PLATFORMS,
       title: 'Indus - Core Architecture, FTUE, Live-Ops & Expression Systems',
       subtitle:
         'Indus Battle Royale is an Indo-futuristic battle royale set on the mysterious floating island of Virlok. Drop in as a Mythwalker, outlast rival squads, or seize the galaxy\'s rarest resource, Cosmium, to claim victory on your own terms.',
@@ -147,6 +155,7 @@
       ]
     },
     crimson: {
+      platforms: ['steam'],
       title: 'Crimson Tactics: The Rise of The White Banner',
       subtitle:
         'Crimson Tactics: The Rise of The White Banner brings you an epic adventure in the form of a turn-based tactical RPG. Set in a medieval high fantasy world, witness a massive political disruption through the lives of different characters and fight for the fate of Wendalle.',
@@ -194,6 +203,7 @@
       ]
     },
     'prime-rush-global': {
+      platforms: MOBILE_PLATFORMS,
       title: 'Prime Rush: Global',
       subtitle:
         'The worldwide release of Indus for mobile. On Lighthouse, squads can win by outlasting the competition or extracting Cosmium.',
@@ -231,6 +241,7 @@
       }
     },
     'prime-rush-latam': {
+      platforms: MOBILE_PLATFORMS,
       title: 'Prime Rush: LATAM',
       subtitle:
         'A Brazil-first release from SuperGaming and Spacecaps (LOUD), featuring the Maré battleground and Brazilian Portuguese localization.',
@@ -267,6 +278,7 @@
       }
     },
     'prime-rush-mena': {
+      platforms: MOBILE_PLATFORMS,
       title: 'Prime Rush: MENA',
       subtitle:
         'Prime Rush: MENA is a regional mobile battle royale and extraction shooter built by SuperGaming in partnership with PlayHera for the Middle East and North Africa. Drop into Gulf-inspired arenas like Eshra for fast 10-15 minute matches, customize tactical hero abilities, and win by outlasting every squad or extracting Cosmium.',
@@ -303,6 +315,7 @@
       }
     },
     'battle-stars': {
+      platforms: MOBILE_PLATFORMS,
       title: 'Battle Stars',
       subtitle:
         "SuperGaming's fast-paced mobile hero shooter: 4v4 team deathmatch, three-player squad battles and battle royale across India-inspired maps and heroes.",
@@ -320,6 +333,7 @@
       ]
     },
     'prime-heroes': {
+      platforms: MOBILE_PLATFORMS,
       title: 'Prime Heroes: PvP Hero Shooter',
       subtitle:
         'Six heroes with distinct abilities and Ultimates fight to steal, defend, and cash out Blackboxes in 10-minute squad matches.',
@@ -419,6 +433,22 @@
       modalSubtitle.hidden = !data.subtitle;
     }
 
+    const platformsHtml = data.platforms && data.platforms.length
+      ? `
+      <section class="modal-section" aria-labelledby="modal-platform-heading">
+        <h4 id="modal-platform-heading">Platform</h4>
+        <ul class="modal-platform-list" role="list">
+          ${data.platforms.map((platform) => {
+            const { name, icon } = PLATFORM_INFO[platform];
+            return `<li class="modal-platform">
+              <img src="${escapeHtml(icon)}" alt="" width="22" height="22" />
+              <span>${escapeHtml(name)}</span>
+            </li>`;
+          }).join('')}
+        </ul>
+      </section>`
+      : '';
+
     const contributionsHtml = data.contributions && data.contributions.length
       ? `
       <div class="modal-section">
@@ -473,6 +503,7 @@
         <h4>Overview</h4>
         <p>${escapeHtml(data.summary)}</p>
       </div>
+      ${platformsHtml}
       ${contributionsHtml}
       ${galleryHtml}
       ${linkHtml}

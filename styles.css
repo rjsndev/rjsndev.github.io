@@ -1123,6 +1123,40 @@ a {
   gap: 10px;
 }
 
+.modal-section .modal-platform-list {
+  flex-flow: row wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.modal-platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.modal-platform img {
+  display: block;
+  flex: none;
+  object-fit: contain;
+}
+
+.modal-dialog.has-bg-image .modal-platform {
+  background: #0f172a;
+  border-color: rgb(255 255 255 / 24%);
+  color: #f8fafc;
+  text-shadow: none;
+}
+
 .modal-dialog.has-bg-image {
   background-color: #0f172a;
   background-image:
