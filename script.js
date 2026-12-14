@@ -323,6 +323,9 @@
       title: 'Prime Heroes: PvP Hero Shooter',
       subtitle:
         'Six heroes with distinct abilities and Ultimates fight to steal, defend, and cash out Blackboxes in 10-minute squad matches.',
+      modalBg: 'assets/images/prime-heroes-deepdive-bg.webp',
+      modalBgPos: '30% center',
+      modalAlign: 'right',
       summary:
         'Prime Heroes is built around Cashout on Fallen: squads carry Blackboxes to Decryption Terminals and defend them from rivals. The first squad to 3,000 points wins, or the leader wins when time expires. Players can switch between three weapon loadouts. This deep dive also covers my related hero-system and 12v12 Domination work across the Indus and Prime Rush projects.',
       contributions: [
