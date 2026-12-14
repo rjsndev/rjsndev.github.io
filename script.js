@@ -197,6 +197,8 @@
       title: 'Prime Rush: Global',
       subtitle:
         "The global release of SuperGaming's mobile battle royale: 10-15 minute matches across the Lighthouse map, with a dual win condition - outlast every squad or extract Cosmium.",
+      modalBg: 'assets/images/prime-rush-global-deepdive-bg.webp',
+      modalBgPos: '65% center',
       summary:
         "Prime Rush is SuperGaming's next-gen mobile battle royale and extraction shooter, running on the studio's SuperPlatform live-ops backend. Squads drop into the Lighthouse map, loot weapons and abilities, and win either by surviving to the final circle or by extracting Cosmium. The title ships with seasonal battle passes, ranked play and 4v4 mini-TDM on Favela, and is the global release of the battle royale SuperGaming built as Indus.",
       screenshots: [
@@ -257,6 +259,7 @@
       title: 'Prime Rush: MENA',
       subtitle:
         'Prime Rush: MENA is a regional mobile battle royale and extraction shooter built by SuperGaming in partnership with PlayHera for the Middle East and North Africa. Drop into Gulf-inspired arenas like Eshra for fast 10-15 minute matches, customize tactical hero abilities, and win by outlasting every squad or extracting Cosmium.',
+      modalBg: 'assets/images/prime-rush-mena-deepdive-bg.webp',
       summary:
         'Engineered on SuperGaming\'s high-performance mobile shooter architecture and SuperPlatform live-ops backend for MENA players - supporting Battle Royale, 12v12 Domination, seasonal battle passes, and localized regional content.',
       contributions: [
@@ -292,6 +295,9 @@
       title: 'Battle Stars',
       subtitle:
         "SuperGaming's fast-paced mobile hero shooter: 4v4 team deathmatch, three-player squad battles and battle royale across India-inspired maps and heroes.",
+      modalBg: 'assets/images/battle-stars-deepdive-bg.webp',
+      modalBgPos: '38% center',
+      modalAlign: 'right',
       summary:
         "Battle Stars is SuperGaming's mobile multiplayer shooter, built in Unity on the studio's SuperPlatform stack for matchmaking, play data and monetisation. It launched in May 2023 with 14 heroes, added an Aamchi Mumbai battle royale map and local characters such as Patil alongside a Techno Gamerz collaboration hero, and was named Best Made in India Game in Google Play's Best of 2023. The store listings have since been retired."
     },

@@ -754,6 +754,10 @@ a {
   object-position: center 45%;
 }
 
+.project-thumb img.battle-stars-thumb {
+  object-position: right center;
+}
+
 .project-card:hover .project-thumb img {
   transform: scale(1.04);
 }
